@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gerador de Prompt: Regra de Ouro</title>
+    <!-- Carrega o Tailwind CSS para estilização -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        /* Define a fonte Inter como padrão para a página */
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f0f4f8; /* Cor de fundo suave */
+        }
+    </style>
+</head>
+<body class="flex items-center justify-center min-h-screen p-4 sm:p-6 md:p-8">
+    <div class="bg-white p-6 sm:p-8 md:p-10 rounded-xl shadow-2xl w-full max-w-4xl space-y-6">
+        <h1 class="text-3xl sm:text-4xl font-extrabold text-center text-indigo-800 mb-6">
+            Crie Seu Prompt para a História da Regra de Ouro
+        </h1>
+        <p class="text-center text-gray-600 mb-8 max-w-2xl mx-auto">
+            Preencha os campos abaixo para gerar um prompt detalhado que poderá ser usado para criar uma história com base na Regra de Ouro.
+        </p>
+
+        <!-- Seção de Personagens -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-8">
+            <!-- Personagem 1 -->
+            <div class="bg-indigo-50 p-5 rounded-lg shadow-inner border border-indigo-200">
+                <h2 class="text-xl font-bold text-indigo-700 mb-4">Personagem 1</h2>
+                <div class="mb-4">
+                    <label for="personagem1_nome" class="block text-gray-700 font-semibold mb-2">Nome:</label>
+                    <input type="text" id="personagem1_nome" value="Ana"
+                           class="w-full p-3 border border-indigo-300 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:outline-none transition duration-200">
+                </div>
+                <div class="mb-4">
+                    <label for="personagem1_caracteristicas" class="block text-gray-700 font-semibold mb-2">Características Físicas e de Personalidade:</label>
+                    <textarea id="personagem1_caracteristicas" rows="3"
+                              class="w-full p-3 border border-indigo-300 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:outline-none transition duration-200 resize-y">curta, com cabelos ruivos e sardas. Ela adora ler livros de aventura.</textarea>
+                </div>
+                <div class="mb-0">
+                    <label for="personagem1_relacao" class="block text-gray-700 font-semibold mb-2">Relação com Personagem 2:</label>
+                    <input type="text" id="personagem1_relacao" value="colega de classe"
+                           class="w-full p-3 border border-indigo-300 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:outline-none transition duration-200">
+                </div>
+            </div>
+
+            <!-- Personagem 2 -->
+            <div class="bg-indigo-50 p-5 rounded-lg shadow-inner border border-indigo-200">
+                <h2 class="text-xl font-bold text-indigo-700 mb-4">Personagem 2</h2>
+                <div class="mb-4">
+                    <label for="personagem2_nome" class="block text-gray-700 font-semibold mb-2">Nome:</label>
+                    <input type="text" id="personagem2_nome" value="Lucas"
+                           class="w-full p-3 border border-indigo-300 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:outline-none transition duration-200">
+                </div>
+                <div class="mb-4">
+                    <label for="personagem2_caracteristicas" class="block text-gray-700 font-semibold mb-2">Características Físicas e de Personalidade:</label>
+                    <textarea id="personagem2_caracteristicas" rows="3"
+                              class="w-full p-3 border border-indigo-300 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:outline-none transition duration-200 resize-y">alto, de óculos e um pouco tímido. Ele é muito bom em matemática.</textarea>
+                </div>
+                <div class="mb-0">
+                    <label for="personagem2_relacao" class="block text-gray-700 font-semibold mb-2">Relação com Personagem 1:</label>
+                    <input type="text" id="personagem2_relacao" value="colega de classe"
+                           class="w-full p-3 border border-indigo-300 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:outline-none transition duration-200">
+                </div>
+            </div>
+        </div>
+
+        <!-- Outros Detalhes -->
+        <div class="space-y-6 mb-8">
+            <div>
+                <label for="tradicao_religiosa" class="block text-gray-700 font-semibold mb-2">Tradição Religiosa:</label>
+                <input type="text" id="tradicao_religiosa" value="Budismo"
+                       class="w-full p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:outline-none transition duration-200">
+            </div>
+            <div>
+                <label for="local_historia" class="block text-gray-700 font-semibold mb-2">Local da História:</label>
+                <input type="text" id="local_historia" value="na biblioteca da escola durante o recreio"
+                       class="w-full p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:outline-none transition duration-200">
+            </div>
+            <div>
+                <label for="citacao_sagrada" class="block text-gray-700 font-semibold mb-2">Citação do Livro Sagrado sobre a Regra de Ouro:</label>
+                <textarea id="citacao_sagrada" rows="4"
+                          class="w-full p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:outline-none transition duration-200 resize-y">Não fira os outros com o que te faz mal.</textarea>
+                <p class="text-sm text-gray-500 mt-1">Exemplo: "Tudo o que vós quereis que os homens vos façam, fazei-o também a eles." (Mateus 7:12)</p>
+            </div>
+        </div>
+
+        <!-- Botão para Gerar Prompt -->
+        <button id="gerarPromptBtn"
+                class="w-full bg-indigo-600 hover:bg-indigo-700 text-white font-bold py-3 px-6 rounded-lg shadow-lg transform hover:scale-105 transition duration-300 ease-in-out focus:outline-none focus:ring-4 focus:ring-indigo-300">
+            Gerar Prompt
+        </button>
+
+        <!-- Área de Exibição do Prompt -->
+        <div class="mt-8">
+            <h2 class="text-2xl font-bold text-gray-800 mb-4">Seu Prompt Gerado:</h2>
+            <textarea id="promptOutput" rows="12" readonly
+                      class="w-full p-4 border border-gray-300 rounded-lg bg-gray-50 text-gray-800 text-sm focus:outline-none resize-y"></textarea>
+            <button id="copiarPromptBtn"
+                    class="mt-4 w-full bg-green-500 hover:bg-green-600 text-white font-bold py-2 px-4 rounded-lg shadow-md transform hover:scale-105 transition duration-300 ease-in-out focus:outline-none focus:ring-4 focus:ring-green-300">
+                Copiar Prompt
+            </button>
+        </div>
+    </div>
+
+    <script>
+        document.getElementById('gerarPromptBtn').addEventListener('click', function() {
+            // Obtém os valores dos campos de entrada
+            const personagem1_nome = document.getElementById('personagem1_nome').value;
+            const personagem1_caracteristicas = document.getElementById('personagem1_caracteristicas').value;
+            const personagem1_relacao = document.getElementById('personagem1_relacao').value;
+
+            const personagem2_nome = document.getElementById('personagem2_nome').value;
+            const personagem2_caracteristicas = document.getElementById('personagem2_caracteristicas').value;
+            const personagem2_relacao = document.getElementById('personagem2_relacao').value;
+
+            const tradicao_religiosa = document.getElementById('tradicao_religiosa').value;
+            const local_historia = document.getElementById('local_historia').value;
+            const citacao_sagrada = document.getElementById('citacao_sagrada').value;
+
+            // Monta a string do prompt com os valores obtidos
+            const prompt_final = `
+Crie uma história curta e envolvente que ilustre o princípio da Regra de Ouro.
+
+**Detalhes Essenciais da História:**
+
+* **Personagens Principais:**
+    * **Nome 1:** ${personagem1_nome}
+    * **Características 1:** Ele(a) é ${personagem1_caracteristicas}.
+    * **Nome 2:** ${personagem2_nome}
+    * **Características 2:** Ele(a) é ${personagem2_caracteristicas}.
+
+* **Relação entre os Personagens:** ${personagem1_nome} e ${personagem2_nome} são ${personagem1_relacao} e ${personagem2_relacao} entre si.
+
+* **Tradição Religiosa de Fundo:** A história pode ser sutilmente inspirada nos ensinamentos do ${tradicao_religiosa}.
+
+* **Citação Inspiradora:** A narrativa deve exemplificar o espírito da seguinte citação de um texto sagrado: "${citacao_sagrada}".
+
+* **Localização:** A história se desenrola ${local_historia}.
+
+**Cenário da História:**
+
+Descreva uma situação em que ${personagem1_nome} e ${personagem2_nome} enfrentam um pequeno desafio ou desacordo. Mostre como, através de suas interações e decisões, eles aplicam a Regra de Ouro para resolver a situação, resultando em um desfecho positivo e harmonioso. A história deve ter um tom reflexivo e edificante.
+            `;
+
+            // Exibe o prompt gerado na área de texto de saída
+            document.getElementById('promptOutput').value = prompt_final.trim();
+        });
+
+        document.getElementById('copiarPromptBtn').addEventListener('click', function() {
+            const promptOutput = document.getElementById('promptOutput');
+            promptOutput.select();
+            document.execCommand('copy');
+            // Alerta visual de cópia (substitui alert() conforme as instruções)
+            const originalText = this.textContent;
+            this.textContent = 'Copiado!';
+            this.classList.remove('bg-green-500', 'hover:bg-green-600');
+            this.classList.add('bg-green-600');
+            setTimeout(() => {
+                this.textContent = originalText;
+                this.classList.remove('bg-green-600');
+                this.classList.add('bg-green-500', 'hover:bg-green-600');
+            }, 1500);
+        });
+
+        // Gera o prompt inicial ao carregar a página com os valores padrão
+        document.addEventListener('DOMContentLoaded', function() {
+            document.getElementById('gerarPromptBtn').click();
+        });
+    </script>
+</body>
+</html>
